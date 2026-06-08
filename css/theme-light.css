@@ -1,0 +1,130 @@
+/**
+ * SECUREDEAL — Correctifs UI globaux
+ * Scrollbars supprimées partout · Pagination · Overflow global
+ */
+
+/* ═══════════════════════════════════════════════════════════
+   1. SUPPRESSION TOTALE DES SCROLLBARS VISIBLES — TOUTES PAGES
+   Principe : les éléments restent scrollables (overflow: scroll)
+   mais l'indicateur de scrollbar est masqué visuellement
+   ═══════════════════════════════════════════════════════════ */
+
+/* Supprime la scrollbar sur TOUS les éléments scrollables */
+*, *::before, *::after {
+  scrollbar-width: none;         /* Firefox */
+  -ms-overflow-style: none;      /* IE / Edge */
+}
+*::-webkit-scrollbar {
+  display: none !important;      /* Chrome / Safari / mobile WebKit */
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* ─── OVERFLOW GLOBAL ───────────────────────────────────────── */
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* ─── BOX-SIZING GLOBAL ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ─── IMAGES ET MÉDIAS RESPONSIVE ──────────────────────────── */
+img, video, canvas, svg {
+  max-width: 100%;
+}
+
+/* ─── TABLES RESPONSIVE ──────────────────────────────────────
+   Les tables débordent dans un wrapper scrollable sans scrollbar visible
+*/
+table {
+  display: block;
+  overflow-x: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   2. BODY SCROLL LOCK MENU MOBILE
+   ═══════════════════════════════════════════════════════════ */
+body.menu-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   3. HOW-IT-WORKS — grille 2 colonnes → 1 sur mobile
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .escrow-2col {
+    grid-template-columns: 1fr !important;
+    overflow: hidden !important;
+  }
+  /* Tout élément inline avec grid 2 colonnes fixes */
+  [style*="grid-template-columns:1fr 1fr"],
+  [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   4. PAGINATION — style complet (catégories et autres pages)
+   ═══════════════════════════════════════════════════════════ */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 20px 0 32px;
+}
+
+.page-btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(255,255,255,0.10);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+}
+
+.page-btn:hover:not(:disabled):not(.dots) {
+  border-color: var(--color-gold, #C9A227);
+  color: var(--color-gold, #C9A227);
+  background: rgba(201,162,39,0.08);
+}
+
+.page-btn.active {
+  background: linear-gradient(90deg, #C9A227, #E6C84E);
+  border-color: #C9A227;
+  color: #000;
+  font-weight: 700;
+}
+
+.page-btn:disabled:not(.dots) {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.page-btn.dots {
+  border: none;
+  background: transparent;
+  cursor: default;
+  color: rgba(255,255,255,0.25);
+  pointer-events: none;
+}
